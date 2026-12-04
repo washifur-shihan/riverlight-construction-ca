@@ -17,12 +17,12 @@ const sans = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Riverlight Development | Luxury Custom Homes & Renovations in Saskatoon",
+  title: "Riverlight Development | Custom Homes, Renovations & Income Properties in Saskatoon",
   description:
-    "Riverlight Development builds luxury custom homes and value-adding renovations in Saskatoon, Saskatchewan. Book a free estimate online.",
+    "Saskatoon builder for luxury custom homes, legal suites, renovations and investment properties. Licensed, insured and local. Book a free estimate.",
   openGraph: {
     title: "Riverlight Development",
-    description: "Luxury custom homes and smart renovations in Saskatoon, Saskatchewan.",
+    description: "Luxury homes. Smart renovations. Lasting value.",
     locale: "en_CA",
     type: "website",
   },

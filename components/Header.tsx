@@ -1,17 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-
-const LINKS = [
-  { href: "#services", label: "Services" },
-  { href: "#luxury", label: "Luxury Homes" },
-  { href: "#renovations", label: "Renovations" },
-  { href: "#projects", label: "Projects" },
-  { href: "#about", label: "About" },
-];
+import { NAV_LINKS } from "@/lib/site";
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -27,24 +23,29 @@ export default function Header() {
   return (
     <header className={`header${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
       <div className="container header-inner">
-        <a href="#top" className="brand" aria-label="Riverlight Development home" onClick={close}>
+        <Link href="/" className="brand" aria-label="Riverlight Development home" onClick={close}>
           <Image src="/assets/logo/riverlight-mark-light.svg" alt="" width={58} height={38} className="brand-mark mark-light" unoptimized priority />
           <Image src="/assets/logo/riverlight-mark.svg" alt="" width={58} height={38} className="brand-mark mark-dark" unoptimized priority />
           <span className="brand-text">
             <strong>RIVERLIGHT</strong>
             <small>DEVELOPMENT</small>
           </span>
-        </a>
+        </Link>
 
         <nav className={`nav${open ? " open" : ""}`} aria-label="Main">
-          {LINKS.map((l) => (
-            <a key={l.href} href={l.href} onClick={close}>
+          {NAV_LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={pathname === l.href ? "active" : undefined}
+              onClick={close}
+            >
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a href="#book" className="btn btn-gold nav-cta" onClick={close}>
+          <Link href="/book" className="btn btn-gold nav-cta" onClick={close}>
             Book Free Estimate
-          </a>
+          </Link>
         </nav>
 
         <button
