@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV_LINKS } from "@/lib/site";
+import Icon from "./Icon";
 
 export default function Header() {
   const pathname = usePathname();
@@ -33,6 +34,15 @@ export default function Header() {
         </Link>
 
         <nav className={`nav${open ? " open" : ""}`} aria-label="Main">
+          <Link
+            href="/"
+            aria-label="Home"
+            title="Home"
+            className={`nav-home${pathname === "/" ? " active" : ""}`}
+            onClick={close}
+          >
+            <Icon name="home" />
+          </Link>
           {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
