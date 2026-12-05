@@ -133,14 +133,14 @@ export default function CustomHomesPage() {
           </div>
         </section>
 
-        {/* 6. WHAT'S INCLUDED & CTA */}
+        {/* 6. WHAT'S INCLUDED */}
         <section className="section section-alt">
           <div className="container">
             <Reveal className="section-head center">
               <span className="eyebrow">What&apos;s Included</span>
               <h2>Every custom home includes</h2>
             </Reveal>
-            <div className="included-box reveal">
+            <Reveal className="included-box">
               <ul className="checks" style={{ marginBottom: 0 }}>
                 <li><Icon name="check" />Custom floor plans and architectural design coordination</li>
                 <li><Icon name="check" />Premium materials, fixtures and fine finish carpentry</li>
@@ -148,12 +148,44 @@ export default function CustomHomesPage() {
                 <li><Icon name="check" />One dedicated project manager from start to handover</li>
                 <li><Icon name="check" />A final walkthrough where every detail is signed off by you</li>
               </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 7. GALLERY & CALL TO ACTION */}
+        <section className="section">
+          <div className="container">
+            <Reveal className="section-head" style={{ marginBottom: 32 }}>
+              <span className="eyebrow">Gallery &amp; Call to Action</span>
+              <h2>See it, then start yours.</h2>
+            </Reveal>
+
+            <div className="grid-3">
+              {[
+                { img: "project-1", label: "Custom home: exterior", tag: "Exterior" },
+                { img: "project-3", label: "Custom home: kitchen", tag: "Kitchen" },
+                { img: "reno-bath-new", label: "Custom home: ensuite detail", tag: "Ensuite" },
+              ].map((item) => (
+                <Reveal as="figure" className="project" key={item.label}>
+                  <Image
+                    src={`/assets/images/${item.img}.jpg`}
+                    alt={item.label}
+                    fill
+                    sizes="(max-width: 640px) 92vw, 380px"
+                  />
+                  <figcaption>
+                    <span>{item.tag}</span>
+                    <h3 style={{ fontSize: "1.2rem" }}>{item.label}</h3>
+                  </figcaption>
+                </Reveal>
+              ))}
             </div>
-            <div className="center-cta">
-              <h3>Let&apos;s design the home you have been picturing</h3>
+
+            <Reveal className="gallery-cta-copy">
+              <h2>Let&apos;s design the home you have been picturing</h2>
               <p>Bring your ideas, your lot or just a feeling. We will take it from there.</p>
               <Link href="/book" className="btn btn-navy">Discuss Your Custom Home</Link>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>

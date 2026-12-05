@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 
-type Props = { children: ReactNode; className?: string; as?: ElementType };
+type Props = { children: ReactNode; className?: string; as?: ElementType; style?: CSSProperties };
 
 /** Fades/slides content in once it scrolls into view. */
-export default function Reveal({ children, className = "", as: Tag = "div" }: Props) {
+export default function Reveal({ children, className = "", as: Tag = "div", style }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -26,7 +26,7 @@ export default function Reveal({ children, className = "", as: Tag = "div" }: Pr
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal${shown ? " in" : ""} ${className}`.trim()}>
+    <Tag ref={ref} style={style} className={`reveal${shown ? " in" : ""} ${className}`.trim()}>
       {children}
     </Tag>
   );
